@@ -3,11 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Details</title>
+    <title>Document</title>
 </head>
 <body>
-  <h1>name:<%=name%></h1>
-  <h2>age: <%=age%></h2>
-  <h2>email: <%=email%></h2>
+    <h1>hello </h1>
+    <ul>
+        <% for(let i = 0; i<users.length; i++){%>
+            <li><%=users[i]%></li>
+
+       <% }%>
+    </ul>
+    
 </body>
 </html>
