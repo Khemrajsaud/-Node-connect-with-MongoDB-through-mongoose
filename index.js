@@ -1,29 +1,29 @@
 import express from 'express';
-
 import { MongoClient } from 'mongodb';
-
-const app = express();
-
-
-app.set("view engine", "ejs")
-
 const dbName = "demoDB";
-
 const url = "mongodb://localhost:27017";
-
 const client = new MongoClient(url)
 
+const app = express();
+app.set("view engine", "ejs")
 
-app.get("/", async (req, res) => {
+client.connect().then((connection)=>{
+    const db = connection.db(dbName);
 
-    await client.connect()
-    const db = client.db(dbName);
-    const collection = db.collection('students')
+    app.get("/api", async (req,res)=>{
+        const collection = db.collection("students")
+        const students = await collection.find().toArray();
+        res.send(students)
+    })
 
-    const result = await collection.find().toArray()
-    console.log(result);
-    res.render("students",{students: result});
+    app.get("/ui", async (req,res)=>{
+        const collection = db.collection("students")
+        const students = await collection.find().toArray();
+        res.render('students', {students})
+    })
+
 })
+
 
 app.listen(3200);
 
