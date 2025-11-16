@@ -1,29 +1,30 @@
-import express from "express";
+import express from 'express';
 
-import userdata from "./users.json" with {type:'json'};
+import { MongoClient } from 'mongodb';
 
 const app = express();
 
-app.get("/", (req,res)=>{
-    console.log(userdata);
-    res.send(userdata)
-    
+
+app.set("view engine", "ejs")
+
+const dbName = "demoDB";
+
+const url = "mongodb://localhost:27017";
+
+const client = new MongoClient(url)
+
+
+app.get("/", async (req, res) => {
+
+    await client.connect()
+    const db = client.db(dbName);
+    const collection = db.collection('students')
+
+    const result = await collection.find().toArray()
+    console.log(result);
+    res.render("students",{students: result});
 })
 
-app.get("/user/:id", (req,res)=>{
-    const id = req.params.id;
-    console.log(id);
-    let filterData = userdata.filter((user)=>user.id==id)
-    res.send(filterData)
-    
-})
-app.get("/username/:name", (req,res)=>{
-    const name = req.params.name;
-    console.log(name);
-    let filterData = userdata.filter((user)=>user.name.toLocaleLowerCase()==name.toLocaleLowerCase())
-    res.send(filterData)
-    
-})
-app.listen(3200)
+app.listen(3200);
 
 
