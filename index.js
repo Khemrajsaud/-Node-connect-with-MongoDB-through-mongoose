@@ -5,21 +5,45 @@ const url = "mongodb://localhost:27017";
 const client = new MongoClient(url)
 
 const app = express();
+app.use(express.urlencoded({extended:true}))
 app.set("view engine", "ejs")
 
-client.connect().then((connection)=>{
+client.connect().then((connection) => {
     const db = connection.db(dbName);
 
-    app.get("/api", async (req,res)=>{
+    app.get("/api", async (req, res) => {
         const collection = db.collection("students")
         const students = await collection.find().toArray();
         res.send(students)
     })
 
-    app.get("/ui", async (req,res)=>{
+    app.get("/ui", async (req, res) => {
         const collection = db.collection("students")
         const students = await collection.find().toArray();
-        res.render('students', {students})
+        res.render('students', { students })
+    })
+
+
+    app.get("/add", (req, res) => {
+        res.send(
+    //         `<form action="/add-student" method="post">
+    //     <input type="text" placeholder="enter you name" name="name"><br><br>
+    //     <input type="text" placeholder="entehr you email" name="email"><br><br>
+    //     <input type="text" placeholder="enter you age" name="age"><br><br>
+    //     <button>add students</button>
+    // </form>`
+    'add-student'
+
+            )
+    })
+
+    app.post("/add-student", async(req,res)=>{
+          const collection = db.collection("students")
+        const result = await collection.insertOne(req.body)
+        console.log(result);
+        res.send("data saved")
+        
+        
     })
 
 })
