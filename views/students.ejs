@@ -9,7 +9,7 @@
 
 <body>
     <h1>Data will be here </h1>
-    <!-- <table border="1">
+    <table border="1">
 
         <tr>
             <td>Name</td>
@@ -35,32 +35,14 @@
                 <td>
                    <a href="/ui/delete/<%= student._id %>">delete</a> 
                 </td>
+                <td>
+                   <a href="/ui/student/<%= student._id %>">update</a> 
+                </td>
 
             </tr>
 
             <% })%>
-    </table> -->
-
-    <table border="1">
-    <tr>
-        <td>Name</td>
-        <td>Age</td>
-        <td>Email</td>
-        <td>Operation</td>
-    </tr>
-
-    <% students.forEach(student => { %>
-        <tr>
-            <td><%= student.name %></td>
-            <td><%= student.age %></td>
-            <td><%= student.gmail %></td>
-            <td>
-                <a href="/ui/delete/<%= student._id %>">delete</a>
-            </td>
-        </tr>
-    <% }) %>
-</table>
-
+    </table>
     <form action="post" method="add-student">
         <input type="text" placeholder="enter you name" name="name"><br><br>
         <input type="text" placeholder="entehr you email" name="email"><br><br>

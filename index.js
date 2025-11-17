@@ -101,6 +101,31 @@ client.connect().then((connection) => {
         
     })
 
+    // Populate data with API in form/updatae
+
+    app.get("/ui/student/:id", async(req,res)=>{
+        const id = req.params.id;
+        console.log(id);
+        const collection = db.collection("students");
+        const result = await collection.findOne({_id: new ObjectId(req.params.id)})
+        res.render('update-student', {result})
+        
+    })
+
+    app.get("/ui/student/:id", async(req,res)=>{
+        const id = req.params.id;
+        console.log(id);
+        const collection = db.collection("students");
+        const result = await collection.findOne({_id: new ObjectId(req.params.id)})
+        res.send({
+            message: 'data fetched',
+            success: true,
+            result: result
+        })
+    })
+
+
+
 })
 
 
