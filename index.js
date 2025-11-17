@@ -1,8 +1,10 @@
 import express from 'express';
-import { MongoClient } from 'mongodb';
+import { MongoClient, ObjectId } from 'mongodb';
 const dbName = "demoDB";
 const url = "mongodb://localhost:27017";
 const client = new MongoClient(url)
+
+
 
 const app = express();
 app.use(express.urlencoded({extended:true}))
@@ -61,6 +63,42 @@ client.connect().then((connection) => {
         const result = await collection.insertOne(req.body)
         
         res.send({message: "operation success",success:true, result: result});
+    })
+
+    //Delete API for delete data in MongoDB
+
+    app.delete("/delete/:id",async(req,res)=>{
+        console.log(req.params.id);
+        const collection = db.collection("students");
+        const result = await collection.deleteOne({_id: new ObjectId(req.params.id)});
+        if(result){
+            res.send({
+                message: "student data deleted",
+                success: true
+            })
+        }else{
+            res.send({
+                message: "student data not deleted , try after somitime",
+                success: false
+            })
+        }
+        res.send("working")
+        
+    })
+
+
+    app.get("/ui/delete/:id",async(req,res)=>{
+        console.log(req.params.id);
+        const collection = db.collection("students");
+        const result = await collection.deleteOne({_id: new ObjectId(req.params.id)});
+        if(result){
+           res.send("<h1> student recorded deleted</h1>")
+        }else{
+             res.send("<h1> student recorded not deleted</h1>")
+        }
+        
+       
+        
     })
 
 })
